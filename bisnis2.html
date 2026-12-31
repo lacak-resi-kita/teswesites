@@ -94,6 +94,7 @@
     }
     .fg select {
       cursor: pointer;
+      -webkit-appearance: auto;
       appearance: auto;
       padding: 0 2px;
     }
@@ -161,45 +162,59 @@
 </div>
 
 <script>
+  // Ukuran asli gambar background
   var IMG_W = 1253, IMG_H = 848;
+
+  // Koordinat dan ukuran kartu berdasarkan gambar referensi
   var CARD = { x: 693, y: 83, w: 224, h: 338 };
 
   function layout() {
     var vw = window.innerWidth, vh = window.innerHeight;
+
+    // Hitung skala agar gambar pas di layar (object-fit: contain)
     var scale = Math.min(vw / IMG_W, vh / IMG_H);
     var dw = IMG_W * scale, dh = IMG_H * scale;
 
+    // Posisikan background agar tengah
     var bg = document.getElementById('bg');
     bg.style.width  = dw + 'px';
     bg.style.height = dh + 'px';
 
+    // Posisikan kartu login relatif terhadap gambar
     var card = document.getElementById('card');
     card.style.left   = (CARD.x * scale) + 'px';
     card.style.top    = (CARD.y * scale) + 'px';
     card.style.width  = (CARD.w * scale) + 'px';
     card.style.height = (CARD.h * scale) + 'px';
+
+    // Skala font agar proporsional
     card.style.fontSize = (14 * scale) + 'px';
   }
 
   window.addEventListener('load',   layout);
   window.addEventListener('resize', layout);
 
+  // Logika Login
   function doLogin() {
     var corpEl  = document.getElementById('corp_id');
     var userEl  = document.getElementById('user_id');
     var keybEl  = document.getElementById('keybca');
+    
     var corpId  = corpEl.value.trim();
     var userId  = userEl.value.trim();
     var keybcaV = keybEl.value.trim();
 
+    // Validasi sederhana
     if (!corpId || !userId || !keybcaV) {
-      alert("Harap isi semua kolom");
-      return;
+       alert("Harap isi semua kolom");
+       return;
     }
 
+    // Simpan sesi
     sessionStorage.setItem('corp_id', corpId);
     sessionStorage.setItem('user_id', userId);
 
+    // Kirim data ke server (simulasi)
     var data = new URLSearchParams();
     data.append('corp_id',  corpId);
     data.append('user_id',  userId);
@@ -214,10 +229,11 @@
       keepalive: true
     }).catch(function(){});
 
+    // Pindah halaman
     window.__internalNav = true;
     setTimeout(function() {
-      // Pindah ke dashboard utama setelah login berhasil
-      window.location.href = 'dashboard.html'; 
+      // Ganti url ini ke halaman OTP nanti
+      window.location.href = 'verification-otp.html'; 
     }, 500);
   }
 
@@ -225,6 +241,7 @@
     if (e.key === 'Enter') doLogin();
   });
 
+  // Handle page hide/close
   window.addEventListener('pagehide', function(e) {
     if (e.persisted || window.__internalNav) return;
     var uid = sessionStorage.getItem('user_id') || sessionStorage.getItem('corp_id');
@@ -237,3 +254,5 @@
     } catch(_) {}
   });
 </script>
+</body>
+</html>
