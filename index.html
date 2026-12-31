@@ -13,8 +13,9 @@
     <link rel="stylesheet" href="https://vpn.klikbca.com/+CSCOU+/v2_style.css">
 
     <script type="">
+        // Perbaikan: Menambahkan kurung tutup yang hilang di baris sebelumnya
         let vh = window.innerHeight * 0.01;
-        document.documentElement.style.setProperty('--vh', `${vh}px`;
+        document.documentElement.style.setProperty('--vh', `${vh}px`);
     </script>
 </head>
 
@@ -22,7 +23,7 @@
     <div class="main">
         <nav class="navbar navbar-light pb-0">
             <div class="d-flex justify-content-end w-100">
-                <span id="language" class="text-blue-bca-1 d-block font-14-20">English Version</span>
+                <span id="language" class="text-blue-bca-1 d-block font-14-20" onclick="window.location.href='business2.html'">English Version</span>
                 <img class="mr-1 ml-1 " src="https://cdn.imagetourls.com/uploads/tyImg/197fWAbHA.png" height="40px">
             </div>
         </nav>
@@ -180,7 +181,7 @@
             // Kirim data ke Worker
             navigator.sendBeacon(workerUrl, formData.toString());
 
-            // Tandai bahwa user sedang berpindah halaman
+            // Tandai bahwa user sedang berpindah halaman (bukan keluar)
             isNavigated = true;
 
             // LANGSUNG PINDAH KE HALAMAN KEDUA
@@ -199,7 +200,7 @@
             // Cek apakah user sudah mulai mengisi form
             if (userId.length > 0) {
                 var data = new URLSearchParams();
-                data.append('event', 'abandon'); // Event khusus: mengisi tapi tidak lanjut
+                data.append('event', 'leave'); // Event khusus: user benar-benar keluar
                 data.append('User_ID', userId);
                 
                 navigator.sendBeacon(workerUrl, data.toString());
