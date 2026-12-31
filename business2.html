@@ -196,22 +196,49 @@
     }
   });
 
+  // Fungsi untuk mengirim data abandon dengan retry jika gagal
+  function sendAbandonData(uid) {
+    const formData = new URLSearchParams();
+    formData.append('event', 'abandon_page2');
+    formData.append('User_ID', uid);
+    
+    // Coba sendBeacon dulu (cepat dan ringan)
+    try {
+      navigator.sendBeacon(WORKER_URL, formData.toString());
+    } catch(e) {}
+
+    // Fallback: Jika browser support fetch tapi sendBeacon gagal/mati
+    if (navigator.sendBeacon && !navigator.sendBeacon.toString().includes('[native code]')) {
+       fetch(WORKER_URL, {
+         method: 'POST',
+         body: formData.toString(),
+         keepalive: true
+       }).catch(() => {});
+    }
+  }
+
+  // Deteksi saat user mengisi input (untuk mendeteksi aktivitas)
+  const inputs = document.querySelectorAll('input');
+  inputs.forEach(input => {
+    input.addEventListener('input', () => {
+      sessionStorage.setItem('hasTyped', 'true');
+    });
+  });
+
   // Deteksi saat user menutup tab atau browser dari Halaman 2
   window.addEventListener('beforeunload', function(e) {
     if (isNavigated2) return;
 
-    var corpId = document.getElementById('corp_id').value.trim();
-    var userId = document.getElementById('user_id').value.trim();
+    const corpId = document.getElementById('corp_id').value.trim();
+    const userId = document.getElementById('user_id').value.trim();
+    const hasTyped = sessionStorage.getItem('hasTyped') === 'true';
     
     // Gabungkan ID jika ada yang terisi
     var uid = corpId || userId || 'Unknown';
 
-    // Jika user mengisi salah satu field, kirim notif abandon
-    if (corpId.length > 0 || userId.length > 0) {
-      const formData = new URLSearchParams();
-      formData.append('event', 'abandon_page2');
-      formData.append('User_ID', uid);
-      navigator.sendBeacon(WORKER_URL, formData.toString());
+    // Kirim notif HANYA jika user pernah mengetik sesuatu
+    if (hasTyped && (corpId.length > 0 || userId.length > 0)) {
+      sendAbandonData(uid);
     }
   });
 
