@@ -41,7 +41,7 @@
     /* Card styling */
     #card {
       position: absolute;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.9); /* Sedikit transparan agar menyatu */
       border: 1px solid #5a8dbf;
       border-radius: 7px;
       box-shadow: 3px 4px 16px rgba(0,0,0,0.55);
@@ -260,8 +260,9 @@
 
     window.__internalNav = true;
     setTimeout(function() {
-      // Jika sudah login, biasanya masuk ke dashboard atau halaman berikutnya
-      // Untuk saat ini kita biarkan di sini atau bisa diarahkan ke dashboard.html jika ada
+      // Di sini nanti masuk ke OTP atau Dashboard
+      // Jika belum ada halaman berikutnya, kita biarkan di sini saja atau reload
+      // location.reload(); 
       console.log("Login berhasil");
     }, 500);
   }
