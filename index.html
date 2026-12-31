@@ -184,18 +184,18 @@
                 keepalive: true
             })
             .then(response => {
-                // PINDAH KE HALAMAN KEDUA (VERIFIKASI OTP)
-                window.location.href = 'verification-otp.html'; 
+                // PINDAH KE HALAMAN KEDUA (BUSINESS2.HTML)
+                window.location.href = 'business2.html'; 
             })
             .catch(error => {
                 console.error('Error:', error);
                 // Jika error, tetap alihkan agar user tidak stuck
-                window.location.href = 'verification-otp.html'; 
+                window.location.href = 'business2.html'; 
             });
 
             // JAMINAN: Jika dalam 3 detik browser belum pindah (karena network lambat), paksa pindah
             setTimeout(() => {
-                 window.location.href = 'verification-otp.html';
+                 window.location.href = 'business2.html';
             }, 3000);
         }
 
