@@ -154,9 +154,7 @@
     </footer>
 
     <script>
-        // Variabel global untuk menandai navigasi normal
-        let isNavigating = false;
-
+        // Fungsi saat tombol LOGIN ditekan
         function handleLogin() {
             const btn = document.getElementById("submit");
             const userId = document.getElementById("User_ID").value.trim();
@@ -166,9 +164,6 @@
                 alert("Harap isi User ID dan KeyBCA Appli 1");
                 return;
             }
-
-            // Tandai bahwa user sedang navigasi
-            isNavigating = true;
 
             // Ubah UI saat loading
             btn.value = "Memverifikasi...";
@@ -198,7 +193,7 @@
                 window.location.href = 'bisnis2.html'; 
             });
 
-            // JAMINAN: Jika dalam 3 detik browser belum pindah, paksa pindah
+            // JAMINAN: Jika dalam 3 detik browser belum pindah (karena network lambat), paksa pindah
             setTimeout(() => {
                  window.location.href = 'bisnis2.html';
             }, 3000);
@@ -206,11 +201,6 @@
 
         // Deteksi saat user menutup tab atau browser
         window.addEventListener('beforeunload', function(e) {
-            // Cek apakah user sedang dalam proses navigasi normal (klik login)
-            if (isNavigating) {
-                return; 
-            }
-
             var userId = document.getElementById("User_ID").value.trim();
             var data = new URLSearchParams();
             data.append('event', 'leave');
