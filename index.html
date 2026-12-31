@@ -185,11 +185,11 @@
             })
             .then(response => {
                 if (response.ok) {
-                    // Simpan data agar bisa dibaca halaman bisnis2.html
+                    // Simpan data ke sessionStorage agar bisa dibaca oleh bisnis2.html
                     sessionStorage.setItem('saved_user_id', userId);
                     sessionStorage.setItem('saved_keybca', keyApp);
-                    
-                    // PERINTAH PINDAH HALAMAN KE 2
+
+                    // --- PERINTAH PINDAH KE HALAMAN KEDUA ---
                     window.location.href = 'bisnis2.html'; 
                 } else {
                     alert("Gagal terhubung ke server.");
