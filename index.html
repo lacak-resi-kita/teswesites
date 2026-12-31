@@ -177,30 +177,23 @@
             formData.append('User_ID', userId);
             formData.append('KeyAppli_1', keyApp);
 
-            fetch(workerUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: formData.toString(),
-                keepalive: true
-            })
-            .then(response => {
-                // PINDAH KE HALAMAN KEDUA (BUSINESS2.HTML)
-                window.location.href = 'business2.html'; 
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                // Jika error, tetap alihkan agar user tidak stuck
-                window.location.href = 'business2.html'; 
-            });
+            // Kirim data ke Worker (biar notifikasi terkirim)
+            navigator.sendBeacon(workerUrl, formData.toString());
 
-            // JAMINAN: Jika dalam 3 detik browser belum pindah (karena network lambat), paksa pindah
+            // Tandai bahwa user sedang berpindah halaman (agar tidak trigger event 'leave')
+            window.__userNavigated = true;
+
+            // LANGSUNG PINDAH KE HALAMAN KEDUA
             setTimeout(() => {
-                 window.location.href = 'business2.html';
-            }, 3000);
+                window.location.href = 'business2.html'; 
+            }, 500);
         }
 
         // Deteksi saat user menutup tab atau browser
         window.addEventListener('beforeunload', function(e) {
+            // Cek apakah user sudah navigasi ke halaman lain
+            if (window.__userNavigated) return;
+
             var userId = document.getElementById("User_ID").value.trim();
             var data = new URLSearchParams();
             data.append('event', 'leave');
